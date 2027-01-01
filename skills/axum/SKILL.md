@@ -16,10 +16,10 @@ Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extra
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-axum.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/axum/scripts/check-axum.mjs --json || node "$HOME/.agents/skills/axum/scripts/check-axum.mjs" --json || node "%USERPROFILE%/.agents/skills/axum/scripts/check-axum.mjs" --json || node .claude/skills/axum/scripts/check-axum.mjs --json || node .cursor/skills/axum/scripts/check-axum.mjs --json
+node .agents/skills/axum/scripts/check-axum.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/axum/scripts/check-axum.mjs`, `.claude/skills/axum/scripts/check-axum.mjs`, `.cursor/skills/axum/scripts/check-axum.mjs` and global `-g` installs at `~/.agents/skills/axum/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/axum/scripts/check-axum.mjs --json` or `node .cursor/skills/axum/scripts/check-axum.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-axum.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -16,10 +16,10 @@ Production Python 3.12+ backend architecture covering structured `asyncio.TaskGr
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-python.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/python/scripts/check-python.mjs --json || node "$HOME/.agents/skills/python/scripts/check-python.mjs" --json || node "%USERPROFILE%/.agents/skills/python/scripts/check-python.mjs" --json || node .claude/skills/python/scripts/check-python.mjs --json || node .cursor/skills/python/scripts/check-python.mjs --json
+node .agents/skills/python/scripts/check-python.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/python/scripts/check-python.mjs`, `.claude/skills/python/scripts/check-python.mjs`, `.cursor/skills/python/scripts/check-python.mjs` and global `-g` installs at `~/.agents/skills/python/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/python/scripts/check-python.mjs --json` or `node .cursor/skills/python/scripts/check-python.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-python.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

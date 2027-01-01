@@ -16,10 +16,10 @@ Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-wasm.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/wasm/scripts/check-wasm.mjs --json || node "$HOME/.agents/skills/wasm/scripts/check-wasm.mjs" --json || node "%USERPROFILE%/.agents/skills/wasm/scripts/check-wasm.mjs" --json || node .claude/skills/wasm/scripts/check-wasm.mjs --json || node .cursor/skills/wasm/scripts/check-wasm.mjs --json
+node .agents/skills/wasm/scripts/check-wasm.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/wasm/scripts/check-wasm.mjs`, `.claude/skills/wasm/scripts/check-wasm.mjs`, `.cursor/skills/wasm/scripts/check-wasm.mjs` and global `-g` installs at `~/.agents/skills/wasm/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/wasm/scripts/check-wasm.mjs --json` or `node .cursor/skills/wasm/scripts/check-wasm.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-wasm.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -16,10 +16,10 @@ Production Rust backend engineering covering panic-free boundary parsing, valida
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rust.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/rust/scripts/check-rust.mjs --json || node "$HOME/.agents/skills/rust/scripts/check-rust.mjs" --json || node "%USERPROFILE%/.agents/skills/rust/scripts/check-rust.mjs" --json || node .claude/skills/rust/scripts/check-rust.mjs --json || node .cursor/skills/rust/scripts/check-rust.mjs --json
+node .agents/skills/rust/scripts/check-rust.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/rust/scripts/check-rust.mjs`, `.claude/skills/rust/scripts/check-rust.mjs`, `.cursor/skills/rust/scripts/check-rust.mjs` and global `-g` installs at `~/.agents/skills/rust/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/rust/scripts/check-rust.mjs --json` or `node .cursor/skills/rust/scripts/check-rust.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-rust.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
