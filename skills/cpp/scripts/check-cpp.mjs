@@ -4,6 +4,7 @@
 // Repository Baseline Suite: victormonitorriddle/rust-tokio-systems-core (edition fb057b1b2202)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cpp";
 const SKILL_TITLE = "C++";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: victormonitorriddle/rust-tokio-systems-core (edition efbeef24448b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "axum";
 const SKILL_TITLE = "Axum";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: victormonitorriddle/rust-tokio-systems-core (edition 55c95cd9234d)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "python";
 const SKILL_TITLE = "Python";

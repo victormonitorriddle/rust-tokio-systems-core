@@ -4,6 +4,7 @@
 // Repository Baseline Suite: victormonitorriddle/rust-tokio-systems-core (edition 1f138668aefc)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "wasm";
 const SKILL_TITLE = "WebAssembly";
