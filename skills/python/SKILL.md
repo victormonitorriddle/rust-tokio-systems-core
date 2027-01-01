@@ -4,7 +4,7 @@ description: "Production Python 3.12+ backend architecture covering structured `
 license: MIT
 metadata:
   category: "Python Backend Engineering"
-  version: "1.8.2"
+  version: "2.4.0"
 ---
 
 # Python
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Designing retryable async I/O clients with capped exponential backoff and explicit transient-error allowlists
 - Eliminating mutable default arguments, bare `except Exception` swallows, and leaked async client sessions
 - Handling `ExceptionGroup` failures cleanly with `except*` and structured failure summaries
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-python.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/python/scripts/check-python.mjs --json || node .claude/skills/python/scripts/check-python.mjs --json || node .cursor/skills/python/scripts/check-python.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/python/scripts/check-python.mjs`, `.claude/skills/python/scripts/check-python.mjs`, or `.cursor/skills/python/scripts/check-python.mjs`.)*
 
 ## Architecture & Implementation Rules
 
