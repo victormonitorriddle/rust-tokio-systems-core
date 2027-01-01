@@ -1,0 +1,13 @@
+{
+  "name": "@victormonitorriddle/rust-tokio-systems-core",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (rust, rust-kit, tokio, axum, cpp).",
+  "scripts": {
+    "postinstall": "node skills/rust/scripts/check-rust.mjs --json",
+    "prepare": "node skills/rust/scripts/check-rust.mjs --json",
+    "check": "node skills/rust/scripts/check-rust.mjs --json",
+    "test": "node skills/rust/scripts/check-rust.mjs --json"
+  }
+}
