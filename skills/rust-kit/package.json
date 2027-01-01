@@ -1,12 +1,10 @@
 {
-  "name": "rust-kit-skill-tools",
-  "version": "1.8.2",
+  "name": "@victormonitorriddle/rust-kit-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-rust-kit.mjs --json",
-    "check:strict": "node scripts/check-rust-kit.mjs --strict",
-    "check:schema": "node scripts/check-rust-kit.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
