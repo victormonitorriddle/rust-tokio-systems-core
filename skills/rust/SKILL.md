@@ -11,6 +11,16 @@ metadata:
 
 Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, checked integer arithmetic, structured `Error` enums, and clippy lint hygiene.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rust.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/rust/scripts/check-rust.mjs --json || node "$HOME/.agents/skills/rust/scripts/check-rust.mjs" --json || node "%USERPROFILE%/.agents/skills/rust/scripts/check-rust.mjs" --json || node .claude/skills/rust/scripts/check-rust.mjs --json || node .cursor/skills/rust/scripts/check-rust.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/rust/scripts/check-rust.mjs`, `.claude/skills/rust/scripts/check-rust.mjs`, `.cursor/skills/rust/scripts/check-rust.mjs` and global `-g` installs at `~/.agents/skills/rust/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Eliminating integer overflow and floating-point drift in Rust financial/quota engines using `checked_add`/`checked_sub`
 - Reducing unnecessary heap clones by borrowing slices (`&[T]`, `&str`) and preallocating `Vec::with_capacity`
 - Hardening Rust workspace builds with `cargo clippy --all-targets -- -D warnings` and `#[must_use]` attributes
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-rust.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/rust/scripts/check-rust.mjs --json || node .claude/skills/rust/scripts/check-rust.mjs --json || node .cursor/skills/rust/scripts/check-rust.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/rust/scripts/check-rust.mjs`, `.claude/skills/rust/scripts/check-rust.mjs`, or `.cursor/skills/rust/scripts/check-rust.mjs`.)*
 
 ## Architecture & Implementation Rules
 

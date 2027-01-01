@@ -11,6 +11,16 @@ metadata:
 
 Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurrency limits, `CancellationToken` graceful drain, and panic-free `thiserror` domains.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rust-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/rust-kit/scripts/check-rust-kit.mjs --json || node "$HOME/.agents/skills/rust-kit/scripts/check-rust-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/rust-kit/scripts/check-rust-kit.mjs" --json || node .claude/skills/rust-kit/scripts/check-rust-kit.mjs --json || node .cursor/skills/rust-kit/scripts/check-rust-kit.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/rust-kit/scripts/check-rust-kit.mjs`, `.claude/skills/rust-kit/scripts/check-rust-kit.mjs`, `.cursor/skills/rust-kit/scripts/check-rust-kit.mjs` and global `-g` installs at `~/.agents/skills/rust-kit/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Implementing clean graceful shutdown using `tokio_util::sync::CancellationToken` without orphaned background tasks
 - Modeling explicit library error domains with `thiserror::Error` and zero `.unwrap()` / `.expect()` panics
 - Preventing async executor starvation by isolating blocking compute inside `spawn_blocking` and bounding channel capacity
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-rust-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/rust-kit/scripts/check-rust-kit.mjs --json || node .claude/skills/rust-kit/scripts/check-rust-kit.mjs --json || node .cursor/skills/rust-kit/scripts/check-rust-kit.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/rust-kit/scripts/check-rust-kit.mjs`, `.claude/skills/rust-kit/scripts/check-rust-kit.mjs`, or `.cursor/skills/rust-kit/scripts/check-rust-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 

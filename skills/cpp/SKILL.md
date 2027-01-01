@@ -11,6 +11,16 @@ metadata:
 
 Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cpp.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cpp/scripts/check-cpp.mjs --json || node "$HOME/.agents/skills/cpp/scripts/check-cpp.mjs" --json || node "%USERPROFILE%/.agents/skills/cpp/scripts/check-cpp.mjs" --json || node .claude/skills/cpp/scripts/check-cpp.mjs --json || node .cursor/skills/cpp/scripts/check-cpp.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cpp/scripts/check-cpp.mjs`, `.claude/skills/cpp/scripts/check-cpp.mjs`, `.cursor/skills/cpp/scripts/check-cpp.mjs` and global `-g` installs at `~/.agents/skills/cpp/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Eliminating undefined behavior, signed overflow, and buffer overruns under `-Wall -Wextra -Werror` and sanitizers
 - Managing structured background worker threads cleanly with `std::jthread` cooperative stop requests
 - Bounding per-frame and queue memory ceilings so hostile network bursts cannot trigger uncontrolled heap growth
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cpp.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cpp/scripts/check-cpp.mjs --json || node .claude/skills/cpp/scripts/check-cpp.mjs --json || node .cursor/skills/cpp/scripts/check-cpp.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cpp/scripts/check-cpp.mjs`, `.claude/skills/cpp/scripts/check-cpp.mjs`, or `.cursor/skills/cpp/scripts/check-cpp.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -11,6 +11,16 @@ metadata:
 
 Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-tokio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/tokio/scripts/check-tokio.mjs --json || node "$HOME/.agents/skills/tokio/scripts/check-tokio.mjs" --json || node "%USERPROFILE%/.agents/skills/tokio/scripts/check-tokio.mjs" --json || node .claude/skills/tokio/scripts/check-tokio.mjs --json || node .cursor/skills/tokio/scripts/check-tokio.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/tokio/scripts/check-tokio.mjs`, `.claude/skills/tokio/scripts/check-tokio.mjs`, `.cursor/skills/tokio/scripts/check-tokio.mjs` and global `-g` installs at `~/.agents/skills/tokio/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Debugging async deadlocks, starved executor threads, or leaked detached `detached-task` tasks
 - Enforcing backpressure with `tokio::sync::Semaphore`, bounded `mpsc::channel`, and per-item `timeout`
 - Writing cancellation-safe `tokio::select!` loops and offloading CPU-bound work via `spawn_blocking`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-tokio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/tokio/scripts/check-tokio.mjs --json || node .claude/skills/tokio/scripts/check-tokio.mjs --json || node .cursor/skills/tokio/scripts/check-tokio.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/tokio/scripts/check-tokio.mjs`, `.claude/skills/tokio/scripts/check-tokio.mjs`, or `.cursor/skills/tokio/scripts/check-tokio.mjs`.)*
 
 ## Architecture & Implementation Rules
 

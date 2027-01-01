@@ -11,6 +11,16 @@ metadata:
 
 Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body/timeout/concurrency middleware, `IntoResponse` errors, and graceful drain.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-axum.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/axum/scripts/check-axum.mjs --json || node "$HOME/.agents/skills/axum/scripts/check-axum.mjs" --json || node "%USERPROFILE%/.agents/skills/axum/scripts/check-axum.mjs" --json || node .claude/skills/axum/scripts/check-axum.mjs --json || node .cursor/skills/axum/scripts/check-axum.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/axum/scripts/check-axum.mjs`, `.claude/skills/axum/scripts/check-axum.mjs`, `.cursor/skills/axum/scripts/check-axum.mjs` and global `-g` installs at `~/.agents/skills/axum/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Configuring graceful HTTP server draining with `axum::serve(...).with_graceful_shutdown(...)` and OS signals
 - Preventing extractor ordering compile errors and blocking I/O on Tokio worker threads inside Axum handlers
 - Testing Axum routers deterministically in-memory using `tower::ServiceExt::oneshot` without binding TCP ports
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-axum.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/axum/scripts/check-axum.mjs --json || node .claude/skills/axum/scripts/check-axum.mjs --json || node .cursor/skills/axum/scripts/check-axum.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/axum/scripts/check-axum.mjs`, `.claude/skills/axum/scripts/check-axum.mjs`, or `.cursor/skills/axum/scripts/check-axum.mjs`.)*
 
 ## Architecture & Implementation Rules
 
