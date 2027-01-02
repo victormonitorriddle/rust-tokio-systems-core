@@ -1,6 +1,6 @@
 ---
 name: tokio
-description: "Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains."
+description: "Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains. Includes bundled read-only workspace baseline inspector (`node .agents/skills/tokio/scripts/check-tokio.mjs --json`)."
 license: MIT
 metadata:
   category: "Rust Backend"
@@ -11,7 +11,7 @@ metadata:
 
 Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add victormonitorriddle/rust-tokio-systems-core@tokio -y && node .agents/skills/tokio/scripts/check-tokio.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/tokio/scripts/check-tokio.mjs`, `.cursor/skills/tokio/scripts/check-tokio.mjs`, or `.claude/skills/tokio/scripts/check-tokio.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/tokio/scripts/check-tokio.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/tokio/scripts/check-tokio.mjs --json` (or `node .cursor/skills/tokio/scripts/check-tokio.mjs --json` / `node .claude/skills/tokio/scripts/check-tokio.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/tokio/scripts/check-tokio.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
