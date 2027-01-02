@@ -1,6 +1,6 @@
 ---
 name: wasm
-description: "Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `Uint8Array` linear-memory views, overflow-checked dimension guards, explicit lifetime teardown, and lean `.wasm` binary budgets (run `node .agents/skills/wasm/scripts/check-wasm.mjs --json` first to inspect workspace baseline)"
+description: "Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `Uint8Array` linear-memory views, overflow-checked dimension guards, explicit lifetime teardown, and lean `.wasm` binary budgets."
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"
@@ -11,15 +11,19 @@ metadata:
 
 Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `Uint8Array` linear-memory views, overflow-checked dimension guards, explicit lifetime teardown, and lean `.wasm` binary budgets.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-wasm.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@wasm -y && node .agents/skills/wasm/scripts/check-wasm.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/wasm/scripts/check-wasm.mjs`, `.cursor/skills/wasm/scripts/check-wasm.mjs`, or `.claude/skills/wasm/scripts/check-wasm.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/wasm/scripts/check-wasm.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/wasm/scripts/check-wasm.mjs --json` or `node .cursor/skills/wasm/scripts/check-wasm.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-wasm.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

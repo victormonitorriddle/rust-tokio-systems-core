@@ -1,6 +1,6 @@
 ---
 name: axum
-description: "Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body/timeout/concurrency middleware, `IntoResponse` errors, and graceful drain (run `node .agents/skills/axum/scripts/check-axum.mjs --json` first to inspect workspace baseline)"
+description: "Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body/timeout/concurrency middleware, `IntoResponse` errors, and graceful drain."
 license: MIT
 metadata:
   category: "Rust Web Frameworks"
@@ -11,15 +11,19 @@ metadata:
 
 Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body/timeout/concurrency middleware, `IntoResponse` errors, and graceful drain.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-axum.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@axum -y && node .agents/skills/axum/scripts/check-axum.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/axum/scripts/check-axum.mjs`, `.cursor/skills/axum/scripts/check-axum.mjs`, or `.claude/skills/axum/scripts/check-axum.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/axum/scripts/check-axum.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/axum/scripts/check-axum.mjs --json` or `node .cursor/skills/axum/scripts/check-axum.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-axum.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: rust-kit
-description: "Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurrency limits, `CancellationToken` graceful drain, and panic-free `thiserror` domains (run `node .agents/skills/rust-kit/scripts/check-rust-kit.mjs --json` first to inspect workspace baseline)"
+description: "Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurrency limits, `CancellationToken` graceful drain, and panic-free `thiserror` domains."
 license: MIT
 metadata:
   category: "Systems & Async Rust"
@@ -11,15 +11,19 @@ metadata:
 
 Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurrency limits, `CancellationToken` graceful drain, and panic-free `thiserror` domains.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rust-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@rust-kit -y && node .agents/skills/rust-kit/scripts/check-rust-kit.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/rust-kit/scripts/check-rust-kit.mjs`, `.cursor/skills/rust-kit/scripts/check-rust-kit.mjs`, or `.claude/skills/rust-kit/scripts/check-rust-kit.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/rust-kit/scripts/check-rust-kit.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/rust-kit/scripts/check-rust-kit.mjs --json` or `node .cursor/skills/rust-kit/scripts/check-rust-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-rust-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

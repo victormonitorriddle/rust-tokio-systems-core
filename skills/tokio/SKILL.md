@@ -1,6 +1,6 @@
 ---
 name: tokio
-description: "Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains (run `node .agents/skills/tokio/scripts/check-tokio.mjs --json` first to inspect workspace baseline)"
+description: "Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains."
 license: MIT
 metadata:
   category: "Rust Backend"
@@ -11,15 +11,19 @@ metadata:
 
 Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-tokio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@tokio -y && node .agents/skills/tokio/scripts/check-tokio.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/tokio/scripts/check-tokio.mjs`, `.cursor/skills/tokio/scripts/check-tokio.mjs`, or `.claude/skills/tokio/scripts/check-tokio.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/tokio/scripts/check-tokio.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/tokio/scripts/check-tokio.mjs --json` or `node .cursor/skills/tokio/scripts/check-tokio.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-tokio.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

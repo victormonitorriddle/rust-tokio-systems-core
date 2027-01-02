@@ -1,6 +1,6 @@
 ---
 name: python
-description: "Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout` deadlines, structural `Protocol` contracts, and exception-group resilience (run `node .agents/skills/python/scripts/check-python.mjs --json` first to inspect workspace baseline)"
+description: "Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout` deadlines, structural `Protocol` contracts, and exception-group resilience."
 license: MIT
 metadata:
   category: "Python Backend Engineering"
@@ -11,15 +11,19 @@ metadata:
 
 Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout` deadlines, structural `Protocol` contracts, and exception-group resilience.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-python.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@python -y && node .agents/skills/python/scripts/check-python.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/python/scripts/check-python.mjs`, `.cursor/skills/python/scripts/check-python.mjs`, or `.claude/skills/python/scripts/check-python.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/python/scripts/check-python.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/python/scripts/check-python.mjs --json` or `node .cursor/skills/python/scripts/check-python.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-python.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

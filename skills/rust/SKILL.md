@@ -1,6 +1,6 @@
 ---
 name: rust
-description: "Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, checked integer arithmetic, structured `Error` enums, and clippy lint hygiene (run `node .agents/skills/rust/scripts/check-rust.mjs --json` first to inspect workspace baseline)"
+description: "Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, checked integer arithmetic, structured `Error` enums, and clippy lint hygiene."
 license: MIT
 metadata:
   category: "Memory-Safe Systems Backend Languages"
@@ -11,15 +11,19 @@ metadata:
 
 Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, checked integer arithmetic, structured `Error` enums, and clippy lint hygiene.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rust.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@rust -y && node .agents/skills/rust/scripts/check-rust.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/rust/scripts/check-rust.mjs`, `.cursor/skills/rust/scripts/check-rust.mjs`, or `.claude/skills/rust/scripts/check-rust.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/rust/scripts/check-rust.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/rust/scripts/check-rust.mjs --json` or `node .cursor/skills/rust/scripts/check-rust.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-rust.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

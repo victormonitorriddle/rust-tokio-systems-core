@@ -1,6 +1,6 @@
 ---
 name: java
-description: "Production Java 21 LTS backend engineering covering virtual-thread fanout with semaphore backpressure, ReentrantLock pinning avoidance, sealed algebraic outcomes, and strict interrupt hygiene (run `node .agents/skills/java/scripts/check-java.mjs --json` first to inspect workspace baseline)"
+description: "Production Java 21 LTS backend engineering covering virtual-thread fanout with semaphore backpressure, ReentrantLock pinning avoidance, sealed algebraic outcomes, and strict interrupt hygiene."
 license: MIT
 metadata:
   category: "JVM Backend Languages"
@@ -11,15 +11,19 @@ metadata:
 
 Production Java 21 LTS backend engineering covering virtual-thread fanout with semaphore backpressure, ReentrantLock pinning avoidance, sealed algebraic outcomes, and strict interrupt hygiene.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-java.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@java -y && node .agents/skills/java/scripts/check-java.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/java/scripts/check-java.mjs`, `.cursor/skills/java/scripts/check-java.mjs`, or `.claude/skills/java/scripts/check-java.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/java/scripts/check-java.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/java/scripts/check-java.mjs --json` or `node .cursor/skills/java/scripts/check-java.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-java.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

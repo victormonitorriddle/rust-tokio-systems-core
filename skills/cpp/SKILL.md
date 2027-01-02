@@ -1,6 +1,6 @@
 ---
 name: cpp
-description: "Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues (run `node .agents/skills/cpp/scripts/check-cpp.mjs --json` first to inspect workspace baseline)"
+description: "Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues."
 license: MIT
 metadata:
   category: "High-Performance Systems Languages"
@@ -11,15 +11,19 @@ metadata:
 
 Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cpp.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@cpp -y && node .agents/skills/cpp/scripts/check-cpp.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/cpp/scripts/check-cpp.mjs`, `.cursor/skills/cpp/scripts/check-cpp.mjs`, or `.claude/skills/cpp/scripts/check-cpp.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/cpp/scripts/check-cpp.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cpp/scripts/check-cpp.mjs --json` or `node .cursor/skills/cpp/scripts/check-cpp.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cpp.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
