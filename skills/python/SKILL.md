@@ -1,6 +1,6 @@
 ---
 name: python
-description: "Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout` deadlines, structural `Protocol` contracts, and exception-group resilience."
+description: "Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout` deadlines, structural `Protocol` contracts, and exception-group resilience (run `node .agents/skills/python/scripts/check-python.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Python Backend Engineering"

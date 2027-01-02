@@ -1,6 +1,6 @@
 ---
 name: cpp
-description: "Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues."
+description: "Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues (run `node .agents/skills/cpp/scripts/check-cpp.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "High-Performance Systems Languages"

@@ -1,6 +1,6 @@
 ---
 name: tokio
-description: "Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains."
+description: "Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains (run `node .agents/skills/tokio/scripts/check-tokio.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Rust Backend"

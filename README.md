@@ -7,33 +7,33 @@
 
 Production-ready AI coding agent skills for **Rust Tokio Systems Core** (`rust`, `rust-kit`, `tokio`, `axum`, `cpp`, `wasm`, `java`, `python`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add victormonitorriddle/rust-tokio-systems-core@rust
+npx -y skills add victormonitorriddle/rust-tokio-systems-core@rust -y && node .agents/skills/rust/scripts/check-rust.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add victormonitorriddle/rust-tokio-systems-core
-npx skills add victormonitorriddle/rust-tokio-systems-core --skill rust --skill rust-kit
+npx -y skills add victormonitorriddle/rust-tokio-systems-core -y && node .agents/skills/rust/scripts/check-rust.mjs --json
+npx -y skills add victormonitorriddle/rust-tokio-systems-core --skill rust --skill rust-kit -y && node .agents/skills/rust/scripts/check-rust.mjs --json
 ```
 
 ## Included Skills (8)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`rust`](./skills/rust/SKILL.md)** | Memory-Safe Systems Backend Languages | [`check-rust.mjs`](./skills/rust/scripts/check-rust.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@rust` | Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, chec... |
-| 2 | **[`rust-kit`](./skills/rust-kit/SKILL.md)** | Systems & Async Rust | [`check-rust-kit.mjs`](./skills/rust-kit/scripts/check-rust-kit.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@rust-kit` | Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurre... |
-| 3 | **[`tokio`](./skills/tokio/SKILL.md)** | Rust Backend | [`check-tokio.mjs`](./skills/tokio/scripts/check-tokio.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@tokio` | Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency ba... |
-| 4 | **[`axum`](./skills/axum/SKILL.md)** | Rust Web Frameworks | [`check-axum.mjs`](./skills/axum/scripts/check-axum.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@axum` | Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body... |
-| 5 | **[`cpp`](./skills/cpp/SKILL.md)** | High-Performance Systems Languages | [`check-cpp.mjs`](./skills/cpp/scripts/check-cpp.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@cpp` | Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning ... |
-| 6 | **[`wasm`](./skills/wasm/SKILL.md)** | Web Runtime & Build Tools | [`check-wasm.mjs`](./skills/wasm/scripts/check-wasm.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@wasm` | Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `Uint8Array` linear-memory views, ov... |
-| 7 | **[`java`](./skills/java/SKILL.md)** | JVM Backend Languages | [`check-java.mjs`](./skills/java/scripts/check-java.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@java` | Production Java 21 LTS backend engineering covering virtual-thread fanout with semaphore backpressure, ReentrantLoc... |
-| 8 | **[`python`](./skills/python/SKILL.md)** | Python Backend Engineering | [`check-python.mjs`](./skills/python/scripts/check-python.mjs) | `npx skills add victormonitorriddle/rust-tokio-systems-core@python` | Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout`... |
+| 1 | **[`rust`](./skills/rust/SKILL.md)** | Memory-Safe Systems Backend Languages | [`check-rust.mjs`](./skills/rust/scripts/check-rust.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@rust -y && node .agents/skills/rust/scripts/check-rust.mjs --json` | Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, chec... |
+| 2 | **[`rust-kit`](./skills/rust-kit/SKILL.md)** | Systems & Async Rust | [`check-rust-kit.mjs`](./skills/rust-kit/scripts/check-rust-kit.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@rust-kit -y && node .agents/skills/rust-kit/scripts/check-rust-kit.mjs --json` | Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurre... |
+| 3 | **[`tokio`](./skills/tokio/SKILL.md)** | Rust Backend | [`check-tokio.mjs`](./skills/tokio/scripts/check-tokio.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@tokio -y && node .agents/skills/tokio/scripts/check-tokio.mjs --json` | Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency ba... |
+| 4 | **[`axum`](./skills/axum/SKILL.md)** | Rust Web Frameworks | [`check-axum.mjs`](./skills/axum/scripts/check-axum.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@axum -y && node .agents/skills/axum/scripts/check-axum.mjs --json` | Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body... |
+| 5 | **[`cpp`](./skills/cpp/SKILL.md)** | High-Performance Systems Languages | [`check-cpp.mjs`](./skills/cpp/scripts/check-cpp.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@cpp -y && node .agents/skills/cpp/scripts/check-cpp.mjs --json` | Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning ... |
+| 6 | **[`wasm`](./skills/wasm/SKILL.md)** | Web Runtime & Build Tools | [`check-wasm.mjs`](./skills/wasm/scripts/check-wasm.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@wasm -y && node .agents/skills/wasm/scripts/check-wasm.mjs --json` | Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `Uint8Array` linear-memory views, ov... |
+| 7 | **[`java`](./skills/java/SKILL.md)** | JVM Backend Languages | [`check-java.mjs`](./skills/java/scripts/check-java.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@java -y && node .agents/skills/java/scripts/check-java.mjs --json` | Production Java 21 LTS backend engineering covering virtual-thread fanout with semaphore backpressure, ReentrantLoc... |
+| 8 | **[`python`](./skills/python/SKILL.md)** | Python Backend Engineering | [`check-python.mjs`](./skills/python/scripts/check-python.mjs) | `npx -y skills add victormonitorriddle/rust-tokio-systems-core@python -y && node .agents/skills/python/scripts/check-python.mjs --json` | Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout`... |
 
 ## Workspace Diagnostics
 

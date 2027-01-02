@@ -1,6 +1,6 @@
 ---
 name: java
-description: "Production Java 21 LTS backend engineering covering virtual-thread fanout with semaphore backpressure, ReentrantLock pinning avoidance, sealed algebraic outcomes, and strict interrupt hygiene."
+description: "Production Java 21 LTS backend engineering covering virtual-thread fanout with semaphore backpressure, ReentrantLock pinning avoidance, sealed algebraic outcomes, and strict interrupt hygiene (run `node .agents/skills/java/scripts/check-java.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "JVM Backend Languages"

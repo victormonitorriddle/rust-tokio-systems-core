@@ -1,6 +1,6 @@
 ---
 name: axum
-description: "Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body/timeout/concurrency middleware, `IntoResponse` errors, and graceful drain."
+description: "Production Rust Axum 0.8 HTTP service engineering covering `Arc<AppState>` extractors, `tower::ServiceBuilder` body/timeout/concurrency middleware, `IntoResponse` errors, and graceful drain (run `node .agents/skills/axum/scripts/check-axum.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Rust Web Frameworks"

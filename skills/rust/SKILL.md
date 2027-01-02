@@ -1,6 +1,6 @@
 ---
 name: rust
-description: "Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, checked integer arithmetic, structured `Error` enums, and clippy lint hygiene."
+description: "Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, checked integer arithmetic, structured `Error` enums, and clippy lint hygiene (run `node .agents/skills/rust/scripts/check-rust.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Memory-Safe Systems Backend Languages"

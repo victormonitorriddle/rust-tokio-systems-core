@@ -1,6 +1,6 @@
 ---
 name: wasm
-description: "Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `Uint8Array` linear-memory views, overflow-checked dimension guards, explicit lifetime teardown, and lean `.wasm` binary budgets."
+description: "Production WebAssembly modules authored in Rust with `wasm-bindgen`, zero-copy `Uint8Array` linear-memory views, overflow-checked dimension guards, explicit lifetime teardown, and lean `.wasm` binary budgets (run `node .agents/skills/wasm/scripts/check-wasm.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web Runtime & Build Tools"

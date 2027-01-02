@@ -1,6 +1,6 @@
 ---
 name: rust-kit
-description: "Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurrency limits, `CancellationToken` graceful drain, and panic-free `thiserror` domains."
+description: "Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurrency limits, `CancellationToken` graceful drain, and panic-free `thiserror` domains (run `node .agents/skills/rust-kit/scripts/check-rust-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Systems & Async Rust"
