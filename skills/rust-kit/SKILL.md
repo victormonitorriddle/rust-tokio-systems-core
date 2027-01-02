@@ -4,7 +4,7 @@ description: "Production async Rust service kit implementing backpressured `toki
 license: MIT
 metadata:
   category: "Systems & Async Rust"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Rust Kit

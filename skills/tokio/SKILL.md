@@ -4,7 +4,7 @@ description: "Production Rust async backend architecture with Tokio covering `Jo
 license: MIT
 metadata:
   category: "Rust Backend"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Tokio

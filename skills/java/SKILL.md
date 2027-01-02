@@ -4,7 +4,7 @@ description: "Production Java 21 LTS backend engineering covering virtual-thread
 license: MIT
 metadata:
   category: "JVM Backend Languages"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Java

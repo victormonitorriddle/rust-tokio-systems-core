@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-python.mjs --json",
+    "prepare": "node scripts/check-python.mjs --json",
     "check": "node scripts/check-python.mjs --json",
     "check:strict": "node scripts/check-python.mjs --strict",
-    "check:schema": "node scripts/check-python.mjs --schema"
+    "check:schema": "node scripts/check-python.mjs --schema",
+    "test": "node scripts/check-python.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

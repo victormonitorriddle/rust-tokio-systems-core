@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (rust, rust-kit, tokio, axum, cpp).",
+  "description": "Production AI coding agent skills and workspace verification rules (axum, cpp, java, python, rust).",
   "scripts": {
-    "check": "node skills/rust/scripts/check-rust.mjs --json",
-    "check:strict": "node skills/rust/scripts/check-rust.mjs --strict",
-    "test": "node skills/rust/scripts/check-rust.mjs --json"
+    "postinstall": "node skills/axum/scripts/check-axum.mjs --json",
+    "prepare": "node skills/axum/scripts/check-axum.mjs --json",
+    "check": "node skills/axum/scripts/check-axum.mjs --json",
+    "check:strict": "node skills/axum/scripts/check-axum.mjs --strict",
+    "test": "node skills/axum/scripts/check-axum.mjs --json"
   }
 }
