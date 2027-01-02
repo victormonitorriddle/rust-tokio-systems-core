@@ -4,7 +4,7 @@ description: "Production Rust Axum 0.8 HTTP service engineering covering `Arc<Ap
 license: MIT
 metadata:
   category: "Rust Web Frameworks"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Axum

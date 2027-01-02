@@ -4,7 +4,7 @@ description: "Production Python 3.12+ backend architecture covering structured `
 license: MIT
 metadata:
   category: "Python Backend Engineering"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Python

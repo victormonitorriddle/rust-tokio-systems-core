@@ -4,7 +4,7 @@ description: "Production Rust backend engineering covering panic-free boundary p
 license: MIT
 metadata:
   category: "Memory-Safe Systems Backend Languages"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Rust

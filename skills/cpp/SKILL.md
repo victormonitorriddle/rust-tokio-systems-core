@@ -4,7 +4,7 @@ description: "Production modern C++20 backend systems engineering covering RAII 
 license: MIT
 metadata:
   category: "High-Performance Systems Languages"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # C++
