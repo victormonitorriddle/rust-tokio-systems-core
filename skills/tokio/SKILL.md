@@ -123,27 +123,27 @@ fn record<E>(metrics: &mut PoolMetrics, done: Result<Result<Result<(), E>, Elaps
 
 ## Tokio Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Tokio modules, use the bundled read-only workspace inspector to inspect `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, target `*.rs` files, and Tokio architectural gates (`joinSetAndSemaphoreBackpressure`, `biasedSelectWithCancellationToken`, `perItemTimeoutAndBoundedDrain`, `noStdThreadSleepOrUnboundedChannelHygiene`) before modifying files:
+When implementing, refactoring, or auditing Tokio modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, target `*.rs` files, and Tokio architectural gates (`joinSetAndSemaphoreBackpressure`, `biasedSelectWithCancellationToken`, `perItemTimeoutAndBoundedDrain`, `noStdThreadSleepOrUnboundedChannelHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/tokio/scripts/check-tokio.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/tokio` or `.claude/skills/tokio`, run the corresponding `scripts/check-tokio.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/tokio`, `.claude/skills/tokio`, `.windsurf/skills/tokio`, or `skills/tokio`, replace `.agents/skills/tokio` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`tokioCargoDependenciesReady`, `targetFilesFound`, `joinSetAndSemaphoreBackpressure`, `biasedSelectWithCancellationToken`, `perItemTimeoutAndBoundedDrain`, `noStdThreadSleepOrUnboundedChannelHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`tokioCargoDependenciesReady`, `targetFilesFound`, `joinSetAndSemaphoreBackpressure`, `biasedSelectWithCancellationToken`, `perItemTimeoutAndBoundedDrain`, `noStdThreadSleepOrUnboundedChannelHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `tokioCargoDependenciesReady`, `targetFilesFound`, `joinSetAndSemaphoreBackpressure`, `biasedSelectWithCancellationToken`, `perItemTimeoutAndBoundedDrain`, or `noStdThreadSleepOrUnboundedChannelHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Tokio manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect Tokio task spawning, channel bounds, mutex scopes across `.await`, and signal shutdown paths before modifying async services. Run `node .agents/skills/tokio/scripts/check-tokio.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/tokio/scripts/check-tokio.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Tokio task spawning, channel bounds, mutex scopes across `.await`, and signal shutdown paths before modifying async services.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/tokio/scripts/check-tokio.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/tokio/scripts/check-tokio.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

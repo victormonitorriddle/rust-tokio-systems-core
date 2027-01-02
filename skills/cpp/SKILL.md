@@ -92,9 +92,9 @@ class BoundedFrameQueue final {
     return true;
   }
 
-  [[nodiscard]] std::optional<Frame> pop_wait(std::stop_token tokens) {
+  [[nodiscard]] std::optional<Frame> pop_wait(std::stop_token token) {
     std::unique_lock lock(mu_);
-    cv_.wait(lock, tokens, [this] { return closed_ || !queue_.empty(); });
+    cv_.wait(lock, token, [this] { return closed_ || !queue_.empty(); });
     if (queue_.empty()) {
       return std::nullopt;
     }
@@ -125,27 +125,27 @@ class BoundedFrameQueue final {
 
 ## C++ Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing C++ modules, use the bundled read-only workspace inspector to inspect `CMakeLists.txt`, `CMakePresets.json`, `.clang-tidy`, target `*.hpp, *.cpp, *.h` files, and C++ architectural gates (`deletedCopyAndNodiscardStdSpan`, `boundedFrameAndQueueCapacity`, `stopTokenConditionVariableAny`, `noRawMallocFreeOrOwningNewDeleteHygiene`) before modifying files:
+When implementing, refactoring, or auditing C++ modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `CMakeLists.txt`, `CMakePresets.json`, `.clang-tidy`, target `*.hpp, *.cpp, *.h` files, and C++ architectural gates (`deletedCopyAndNodiscardStdSpan`, `boundedFrameAndQueueCapacity`, `stopTokenConditionVariableAny`, `noRawMallocFreeOrOwningNewDeleteHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cpp/scripts/check-cpp.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cpp` or `.claude/skills/cpp`, run the corresponding `scripts/check-cpp.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cpp`, `.claude/skills/cpp`, `.windsurf/skills/cpp`, or `skills/cpp`, replace `.agents/skills/cpp` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cpp20CmakeConfigReady`, `targetFilesFound`, `deletedCopyAndNodiscardStdSpan`, `boundedFrameAndQueueCapacity`, `stopTokenConditionVariableAny`, `noRawMallocFreeOrOwningNewDeleteHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cpp20CmakeConfigReady`, `targetFilesFound`, `deletedCopyAndNodiscardStdSpan`, `boundedFrameAndQueueCapacity`, `stopTokenConditionVariableAny`, `noRawMallocFreeOrOwningNewDeleteHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cpp20CmakeConfigReady`, `targetFilesFound`, `deletedCopyAndNodiscardStdSpan`, `boundedFrameAndQueueCapacity`, `stopTokenConditionVariableAny`, or `noRawMallocFreeOrOwningNewDeleteHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved C++ manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `CMakeLists.txt` C++ standard version, warning flags, sanitizer presets, and ownership boundaries before changing C++ headers or translation units. Run `node .agents/skills/cpp/scripts/check-cpp.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cpp/scripts/check-cpp.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `CMakeLists.txt` C++ standard version, warning flags, sanitizer presets, and ownership boundaries before changing C++ headers or translation units.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cpp/scripts/check-cpp.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cpp/scripts/check-cpp.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

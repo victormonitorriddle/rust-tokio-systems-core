@@ -122,27 +122,27 @@ async def run_batch(
 
 ## Python Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Python modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and Python architectural gates (`frozenSlottedDataclassesAndProtocol`, `semaphoreAndAsyncioTimeoutWithCancelledErrorReraise`, `structuredAsyncioTaskGroupFanout`, `noBareExceptSwallowingCancelledErrorHygiene`) before modifying files:
+When implementing, refactoring, or auditing Python modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and Python architectural gates (`frozenSlottedDataclassesAndProtocol`, `semaphoreAndAsyncioTimeoutWithCancelledErrorReraise`, `structuredAsyncioTaskGroupFanout`, `noBareExceptSwallowingCancelledErrorHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/python/scripts/check-python.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/python` or `.claude/skills/python`, run the corresponding `scripts/check-python.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/python`, `.claude/skills/python`, `.windsurf/skills/python`, or `skills/python`, replace `.agents/skills/python` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`python312AsyncPyprojectReady`, `targetFilesFound`, `frozenSlottedDataclassesAndProtocol`, `semaphoreAndAsyncioTimeoutWithCancelledErrorReraise`, `structuredAsyncioTaskGroupFanout`, `noBareExceptSwallowingCancelledErrorHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`python312AsyncPyprojectReady`, `targetFilesFound`, `frozenSlottedDataclassesAndProtocol`, `semaphoreAndAsyncioTimeoutWithCancelledErrorReraise`, `structuredAsyncioTaskGroupFanout`, `noBareExceptSwallowingCancelledErrorHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `python312AsyncPyprojectReady`, `targetFilesFound`, `frozenSlottedDataclassesAndProtocol`, `semaphoreAndAsyncioTimeoutWithCancelledErrorReraise`, `structuredAsyncioTaskGroupFanout`, or `noBareExceptSwallowingCancelledErrorHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Python manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `pyproject.toml` Python version floor, type-checker strictness (`mypy`/`pyright`), and async loop boundaries before modifying service modules. Run `node .agents/skills/python/scripts/check-python.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/python/scripts/check-python.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `pyproject.toml` Python version floor, type-checker strictness (`mypy`/`pyright`), and async loop boundaries before modifying service modules.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/python/scripts/check-python.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/python/scripts/check-python.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
