@@ -4,7 +4,6 @@
 // Repository Baseline Suite: victormonitorriddle/rust-tokio-systems-core (edition 889568e37580)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "rust-kit";
 const SKILL_TITLE = "Rust Kit";
@@ -26,14 +25,28 @@ const GRACEFUL_SENDER_DROP_CANCEL_AND_JOIN_DRAIN_RE = /\bpub\s+async\s+fn\s+shut
 const NO_UNWRAP_OR_UNBOUNDED_CHANNEL_IN_RUST_KIT_HYGIENE_ANTI_RE = /\.(?:unwrap|expect)\s*\(|\bmpsc::unbounded_channel\b/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

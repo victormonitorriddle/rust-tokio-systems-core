@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides 8 domain-specific Agent Skills (`rust`, `rust-kit`, `tokio`, `axum`, `cpp`, `wasm`, `java`, `python`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 7 domain-specific Agent Skills (`rust`, `rust-kit`, `tokio`, `axum`, `cpp`, `java`, `python`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
